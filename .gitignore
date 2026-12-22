@@ -1,0 +1,24 @@
+# Game files and anything made from them: local only, never commit or ship
+/build/
+/dist/
+/memcards/
+symbian/data/icon*.bmp
+symbian/data/ui*.bin
+symbian/sis/
+*.bin
+*.BIG
+*.STR
+*.XA
+*.sis
+*.sisx
+*.ppm
+*.png
+*.wav
+# local settings and signing key
+local.env
+*.key
+*.cer
+*.log
+log.txt
+crash.txt
+__pycache__/

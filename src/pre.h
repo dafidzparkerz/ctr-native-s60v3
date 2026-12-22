@@ -1,0 +1,10 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <macros.h>
+#include "platform/native_assets.h"
+#include "platform/native_log.h"
+#include "platform/native_memory.h"
+#include "platform/native_perf.h"
+#include "platform/native_disc_image.h"
+#include <platform.h>

@@ -1,0 +1,55 @@
+// Division for ARM11 (it has no divide instruction): only the needed number of steps, found with CLZ
+__asm__(".text\n.arm\n.align 5\n"
+".global __aeabi_uidivmod\n.type __aeabi_uidivmod,%function\n__aeabi_uidivmod:\n"
+".global __aeabi_uidiv\n.type __aeabi_uidiv,%function\n__aeabi_uidiv:\n"
+" cmp r1, #0\n moveq r0, #0\n bxeq lr\n"
+" clz r3, r1\n clz r2, r0\n subs r3, r3, r2\n movlt r1, r0\n movlt r0, #0\n bxlt lr\n"
+" rsb r3, r3, #31\n add r3, r3, r3, lsl #1\n mov r2, #0\n add pc, pc, r3, lsl #2\n nop\n"
+" cmp r0, r1, lsl #31\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #31\n"
+" cmp r0, r1, lsl #30\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #30\n"
+" cmp r0, r1, lsl #29\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #29\n"
+" cmp r0, r1, lsl #28\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #28\n"
+" cmp r0, r1, lsl #27\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #27\n"
+" cmp r0, r1, lsl #26\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #26\n"
+" cmp r0, r1, lsl #25\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #25\n"
+" cmp r0, r1, lsl #24\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #24\n"
+" cmp r0, r1, lsl #23\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #23\n"
+" cmp r0, r1, lsl #22\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #22\n"
+" cmp r0, r1, lsl #21\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #21\n"
+" cmp r0, r1, lsl #20\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #20\n"
+" cmp r0, r1, lsl #19\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #19\n"
+" cmp r0, r1, lsl #18\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #18\n"
+" cmp r0, r1, lsl #17\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #17\n"
+" cmp r0, r1, lsl #16\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #16\n"
+" cmp r0, r1, lsl #15\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #15\n"
+" cmp r0, r1, lsl #14\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #14\n"
+" cmp r0, r1, lsl #13\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #13\n"
+" cmp r0, r1, lsl #12\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #12\n"
+" cmp r0, r1, lsl #11\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #11\n"
+" cmp r0, r1, lsl #10\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #10\n"
+" cmp r0, r1, lsl #9\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #9\n"
+" cmp r0, r1, lsl #8\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #8\n"
+" cmp r0, r1, lsl #7\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #7\n"
+" cmp r0, r1, lsl #6\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #6\n"
+" cmp r0, r1, lsl #5\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #5\n"
+" cmp r0, r1, lsl #4\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #4\n"
+" cmp r0, r1, lsl #3\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #3\n"
+" cmp r0, r1, lsl #2\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #2\n"
+" cmp r0, r1, lsl #1\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #1\n"
+" cmp r0, r1, lsl #0\n adc r2, r2, r2\n subcs r0, r0, r1, lsl #0\n"
+" mov r1, r0\n mov r0, r2\n bx lr\n"
+".global __aeabi_idivmod\n.type __aeabi_idivmod,%function\n__aeabi_idivmod:\n"
+".global __aeabi_idiv\n.type __aeabi_idiv,%function\n__aeabi_idiv:\n"
+" orrs r2, r0, r1\n bpl __aeabi_uidivmod\n"
+" stmfd sp!, {r4, lr}\n and r4, r1, #0x80000000\n eor r4, r4, r0, asr #1\n cmp r0, #0\n rsblt r0, r0, #0\n cmp r1, #0\n rsblt r1, r1, #0\n bl __aeabi_uidivmod\n"
+" cmp r4, #0\n rsblt r0, r0, #0\n tst r4, #0x40000000\n rsbne r1, r1, #0\n ldmfd sp!, {r4, pc}\n");
+typedef unsigned long long U; typedef long long S;
+static U ud(U n, U d, U *r) { U q = 0; int s; if (!d) { *r = 0; return 0; }
+	if (!(n >> 32) && !(d >> 32)) { unsigned a = (unsigned)n / (unsigned)d; *r = (unsigned)n - a * (unsigned)d; return a; }
+	s = (d >> 32 ? __builtin_clz(d >> 32) : 32 + __builtin_clz((unsigned)d)) - (n >> 32 ? __builtin_clz(n >> 32) : 32 + __builtin_clz((unsigned)n));
+	if (s < 0) { *r = n; return 0; } for (d <<= s; s >= 0; s--, d >>= 1) { q <<= 1; if (n >= d) { n -= d; q |= 1; } } *r = n; return q; }
+U c_uldiv(U n, U d, U *r) { return ud(n, d, r); }
+S c_ldiv(S n, S d, S *r) { U m; U q = ud(n < 0 ? -(U)n : n, d < 0 ? -(U)d : d, &m); *r = n < 0 ? -(S)m : (S)m; return (n ^ d) < 0 ? -(S)q : (S)q; }
+__asm__(".text\n.arm\n.align 2\n"
+".global __aeabi_uldivmod\n.type __aeabi_uldivmod,%function\n__aeabi_uldivmod:\n sub sp, sp, #8\n mov r12, sp\n stmfd sp!, {r12, lr}\n bl c_uldiv\n ldr lr, [sp, #4]\n add sp, sp, #8\n ldmfd sp!, {r2, r3}\n bx lr\n"
+".global __aeabi_ldivmod\n.type __aeabi_ldivmod,%function\n__aeabi_ldivmod:\n sub sp, sp, #8\n mov r12, sp\n stmfd sp!, {r12, lr}\n bl c_ldiv\n ldr lr, [sp, #4]\n add sp, sp, #8\n ldmfd sp!, {r2, r3}\n bx lr\n");
